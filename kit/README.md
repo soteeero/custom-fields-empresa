@@ -5,14 +5,16 @@ Gerado em 2026-12-09 a partir do projeto de homologação (laboratório). Conté
 ## Por onde começar
 
 1. [Documento técnico](docs/custom-fields-documento-tecnico.md): problema, arquitetura, permissões, APIs, riscos, testes e decisões pedidas.
-2. [README do script](produto/custom-fields/README.md): como configurar e rodar.
-3. Apresentação: pasta `apresentacao/` (custom-fields-demo.mp4, custom-fields-apresentacao.pdf).
+2. [README](produto/custom-fields/README.md): o app, o script e como instalar.
+3. [README do app (inglês)](produto/custom-fields/app/custom_fields_autofill/README.md)
+4. Apresentação: pasta `apresentacao/` (custom-fields-demo.mp4, custom-fields-apresentacao.pdf).
 
 ## Conteúdo
 
 | Caminho | O que é |
 |---|---|
-| `produto/custom-fields/` | Script (`preencher_custom_fields.py`), mapa de exemplo e testes |
+| `pacote/` | Pacote do app Custom Fields Autofill para instalar no Splunk |
+| `produto/custom-fields/` | Código do app (`app/`), `build.py`, o script de linha de comando (`preencher_custom_fields.py`), mapa de exemplo e testes |
 | `docs/` | Documento técnico |
 | `apresentacao/` | Slides e vídeo de demonstração |
 
@@ -20,9 +22,11 @@ Gerado em 2026-12-09 a partir do projeto de homologação (laboratório). Conté
 
 | Arquivo | SHA-256 |
 |---|---|
-| `produto/custom-fields/preencher_custom_fields.py` | `e53365bd9b382bc4f4db3f0032c1d3315b47c2ddf74f1a7d54a4d3d781182f0d` |
+| `pacote/custom_fields_autofill-1.1.0.tgz` | `1169993dc2762317210afe048cd2e7ccfd66705608169c8abd4ac0a5736b6533` |
+| `produto/custom-fields/preencher_custom_fields.py` | `05f0ee37da59b787867ac8b3d205b0d09695f25c777d5cec28aad31210cf8f42` |
+| `produto/custom-fields/app/custom_fields_autofill/bin/custom_fields_autofill.py` | `ddaa292985382f541a3f5e020f0d14ad53e993e997af6a35cf43e2198e0ba31d` |
 | `apresentacao/custom-fields-demo.mp4` | `46ec2b8c2f468c77560ec9979b06979fcc921bd5031ecc7fdd904945ec3825ed` |
-| `apresentacao/custom-fields-apresentacao.pdf` | `cc0a6e0c948efa17a4e68ccf775bbc89b688dcb8b3b0480a6beb840a5bc9b76d` |
+| `apresentacao/custom-fields-apresentacao.pdf` | `b65c419c322bc11f4fed8e103f1982b0bb3d88cc7f978a1c2c02ed37f3f28ac4` |
 
 ## O que não está aqui
 

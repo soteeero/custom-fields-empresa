@@ -1,0 +1,9 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = none
+
+[alert_actions/custom_fields_autofill]
+export = system
+
+[savedsearches]
+access = read : [ admin, sc_admin, custom_fields_autofill ], write : [ admin, sc_admin ]

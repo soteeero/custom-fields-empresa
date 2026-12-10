@@ -2,6 +2,13 @@
 
 Uma entrada por versão do kit trazida do projeto de homologação, a mais recente no topo.
 
+## 2026-12-09 — Claude — app dentro do Splunk (1.1.0)
+
+- **Origem:** `kiro-inicio`, commit `df4ee40`.
+- **Mudou:** o kit traz o app do Splunk `custom_fields_autofill` 1.1.0 (pacote em `kit/pacote/`): busca agendada a cada minuto e ação de alerta que roda com a sessão do usuário de serviço, sem token guardado. O documento técnico ganhou os cenários avaliados, o papel mínimo testado e o achado da compressão zstd do Splunk 10.4 com o ES 8.8. Slides atualizados.
+- **Testado (no laboratório):** papel `custom_fields_autofill` capability por capability (testes negativos com HTTP 403); investigation nova ES-00024 com os 7 campos 36 s depois de criada; campo apagado regravado em 4 s; 20/20 testes unitários.
+- **Não testado:** AppInspect, mais de 100 casos abertos, cluster, outras versões do ES. Nada na infraestrutura da empresa.
+
 ## 2026-12-09 — Claude — primeira versão do kit
 
 - **Origem:** `kiro-inicio`, pasta `produto/custom-fields/` e `docs/custom-fields-documento-tecnico.md` commit `88c8a1a`.

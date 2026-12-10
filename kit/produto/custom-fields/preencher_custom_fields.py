@@ -36,7 +36,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSAO = "1.0.0"
+VERSAO = "1.1.0"
 MC = "/servicesNS/nobody/missioncontrol"
 INVESTIGATIONS = MC + "/public/v2/investigations"     # API pública (leitura)
 CUSTOMFIELDS = MC + "/v1/customfields"                # definição dos campos (tipo, opções)
@@ -51,17 +51,19 @@ log = logging.getLogger("custom_fields")
 
 
 class Splunk:
-    def __init__(self, url, token, ca=None, inseguro=False, timeout=120):
+    def __init__(self, url, token, ca=None, inseguro=False, timeout=120, esquema="Bearer"):
+        """esquema: "Bearer" para token de autenticação; "Splunk" para a chave de sessão que o
+        Splunk entrega ao app (ação de alerta)."""
         if not url.startswith("https://"):
             raise SystemExit("SPLUNK_URL precisa começar com https://")
-        self.url, self.token, self.timeout = url.rstrip("/"), token, timeout
+        self.url, self.token, self.timeout, self.esquema = url.rstrip("/"), token, timeout, esquema
         self.ctx = ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
         if inseguro:
             self.ctx.check_hostname = False
             self.ctx.verify_mode = ssl.CERT_NONE
 
     def chamar(self, caminho, dados=None, metodo=None, corpo_json=None):
-        cab = {"Authorization": f"Bearer {self.token}"}
+        cab = {"Authorization": f"{self.esquema} {self.token}"}
         corpo = None
         if corpo_json is not None:
             corpo = json.dumps(corpo_json).encode()
@@ -80,7 +82,11 @@ class Splunk:
 def carregar_mapa(caminho):
     """{custom field: campo do finding}, validado."""
     with open(caminho, encoding="utf-8") as f:
-        mapa = json.load(f)
+        return validar_mapa(json.load(f))
+
+
+def validar_mapa(mapa):
+    """Confere o mapa já carregado (do arquivo ou da configuração do app)."""
     if not isinstance(mapa, dict) or not mapa:
         raise SystemExit("O mapa precisa ser um objeto JSON {custom_field: campo_do_finding}.")
     for k, v in mapa.items():
