@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Para** | Arquitetos de Splunk e time do SOC |
-| **Produto** | App **Custom Fields Autofill** `custom_fields_autofill` 1.1.0, que roda dentro do Splunk, e a mesma lógica como script de linha de comando `preencher_custom_fields.py` ([produto/custom-fields](../produto/custom-fields/README.md)) |
+| **Produto** | Duas opções funcionais, com o mesmo código, para comparar: **A**, o app **Custom Fields Autofill** `custom_fields_autofill` 1.1.0, dentro do Splunk; **B**, o script `preencher_custom_fields.py` num servidor ([produto/custom-fields](../produto/custom-fields/README.md)) |
 | **Estado** | **Testado no laboratório em 9/12/2026 (ES 8.8.0 sobre Splunk 10.4.4):** o app rodou dentro do Splunk com o usuário de serviço e o papel mínimo, e preencheu os 7 campos de uma investigation nova até 36 segundos depois de ela ser criada. Nada testado ainda na infraestrutura da empresa (ver a [seção 10](#10-o-que-ainda-não-foi-testado)) |
 | **Pedido** | Revisão de arquitetura e de segurança, definição do catálogo de custom fields com o SOC e aprovação para a homologação na empresa |
 
@@ -61,11 +61,27 @@ Evidência no laboratório: as investigations **ES-00021** e **ES-00022**, criad
 
 | Cenário | Latência | Credencial | Avaliação |
 |---|---|---|---|
-| **A. App no search head: busca agendada a cada minuto + ação de alerta** | Até ~1 min | Nenhuma guardada: a sessão é do dono da busca | **Escolhido.** Roda com o papel mínimo, sem servidor a mais |
-| B. Script num servidor de automação (`--continuo 60`) | Até ~1 min | Token do usuário de serviço no servidor | Funciona (versão 1.0.0), mas é um servidor e um token a mais para proteger |
+| **A. App no search head: busca agendada a cada minuto + ação de alerta** | Até ~1 min | Nenhuma guardada: a sessão é do dono da busca | **Mantido e funcional.** Sem servidor nem token a mais |
+| **B. Script num servidor de automação (`--continuo 60`)** | Até ~1 min | Token do usuário de serviço no servidor | **Mantido e funcional.** Nada muda no Splunk; um servidor e um token a mais para proteger |
 | C. Input modular no search head | Segundos | Roda como o sistema do Splunk (privilégio de administrador) | Descartado: fere o menor privilégio |
 | D. Ação na própria detecção, ao criar o finding | Imediata | Sessão do dono da detecção | Descartado: a investigation ainda não existe quando a ação roda (a agregação vem depois) e exigiria mudar cada detecção |
 | E. Splunk SOAR (playbook na criação do caso) | Segundos | SOAR | Fora do escopo: não há SOAR |
+
+### A × B: o que comparar na homologação
+
+As duas opções usam o mesmo código, o mesmo mapa, o mesmo usuário de serviço e o mesmo papel. A diferença é onde rodam e como se autenticam.
+
+| Critério | A: app no Splunk | B: script num servidor |
+|---|---|---|
+| Credencial | Nenhuma guardada | Token em variável de ambiente; trocar periodicamente |
+| Infraestrutura | Nada novo; mudança no search head (time de Splunk) | Um servidor e uma tarefa agendada (time de servidores) |
+| Rede | Só o splunkd local | HTTPS até a porta 8089, com a CA da empresa |
+| Latência | Até ~1 min (menor intervalo do agendador) | Até o intervalo escolhido |
+| Operação e log | `_internal`; ligar e desligar pelo agendamento | Arquivo de log; ligar e desligar pela tarefa |
+| Cluster de search heads | Roda no capitão | Independe do cluster |
+| Atualização do ES | Mesmo risco de API interna nas duas | Idem |
+
+Rodar só uma de cada vez: as duas juntas não estragam nada (só gravam campos vazios), mas atrapalham a medição.
 
 ### Como o app funciona
 
@@ -222,6 +238,7 @@ Como cada capability foi descoberta (uma de cada vez, pelo erro):
 | Gravação real pela linha de comando (administrador) | Laboratório, 9/12, 21:24 | ES-00021 e ES-00022 ficaram com 6 campos cada, conferidos pela API |
 | Papel mínimo pela linha de comando | Laboratório, 9/12, 21:42 | Gravou o `team` da ES-00022 (apagado de propósito); a segunda passada não regravou nada; ações administrativas negadas com HTTP 403 |
 | **App dentro do Splunk, campo apagado** | Laboratório, 9/12, 21:50 | A busca agendada rodou como `svc_custom_fields`, e a ação regravou o `team` da ES-00022 em 4 segundos |
+| **Opção B, script com o token do usuário de serviço** | Laboratório, 9/12, 22:32 | Com o app pausado, o `team` da ES-00024 apagado foi regravado pelo script; o app foi religado em seguida |
 | **App dentro do Splunk, investigation nova** | Laboratório, 9/12, 22:15 | Finding sintético `lab-011` (varredura de portas) → **ES-00024** criada às 22:15:27; às 22:16:03 tinha os 7 campos: SOC Rede, Endereco IP, lab-win11, lab-011, 10.77.53.5, 50, No |
 
 ## 10. O que ainda não foi testado
@@ -277,7 +294,7 @@ Como cada capability foi descoberta (uma de cada vez, pelo erro):
 2. Quais campos ficam somente leitura (só a automação preenche).
 
 **Splunk**
-1. Aprovar o cenário A (app no search head) no lugar de um servidor de automação.
+1. Escolher entre A (app no search head) e B (script num servidor) depois da comparação na homologação; as duas estão prontas.
 2. Aprovar o papel `custom_fields_autofill` e o usuário de serviço, ciente da largura de `mc_investigation_write` com `edit_notable_events`.
 3. Aceitar o uso da API interna de gravação, com o teste a cada atualização do ES.
 4. Conferir a compatibilidade da versão do Splunk com a do ES (achado da compressão zstd).

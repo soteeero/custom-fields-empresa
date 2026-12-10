@@ -22,11 +22,11 @@ Gerado em 2026-12-09 a partir do projeto de homologação (laboratório). Conté
 
 | Arquivo | SHA-256 |
 |---|---|
-| `pacote/custom_fields_autofill-1.1.0.tgz` | `1169993dc2762317210afe048cd2e7ccfd66705608169c8abd4ac0a5736b6533` |
+| `pacote/custom_fields_autofill-1.1.0.tgz` | `b4873d69cf47983873ca61ff3e330b06740b826dca526e6d311a445f5c9eeacf` |
 | `produto/custom-fields/preencher_custom_fields.py` | `05f0ee37da59b787867ac8b3d205b0d09695f25c777d5cec28aad31210cf8f42` |
 | `produto/custom-fields/app/custom_fields_autofill/bin/custom_fields_autofill.py` | `ddaa292985382f541a3f5e020f0d14ad53e993e997af6a35cf43e2198e0ba31d` |
 | `apresentacao/custom-fields-demo.mp4` | `46ec2b8c2f468c77560ec9979b06979fcc921bd5031ecc7fdd904945ec3825ed` |
-| `apresentacao/custom-fields-apresentacao.pdf` | `b65c419c322bc11f4fed8e103f1982b0bb3d88cc7f978a1c2c02ed37f3f28ac4` |
+| `apresentacao/custom-fields-apresentacao.pdf` | `961f664aa44a78444474564c45b9505dc9a48b338225ef895115f6531fcfc444` |
 
 ## O que não está aqui
 

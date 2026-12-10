@@ -2,6 +2,12 @@
 
 Uma entrada por versão do kit trazida do projeto de homologação, a mais recente no topo.
 
+## 2026-12-09 — Claude — duas opções para comparar
+
+- **Origem:** `kiro-inicio`, commit `e773242`.
+- **Mudou:** o app (A) e o script num servidor (B) passam a ser duas opções do mesmo nível, para comparar na homologação. Documento técnico com a tabela "A × B"; slides e README atualizados.
+- **Testado (no laboratório):** a opção B, com o token do usuário de serviço de papel mínimo, regravou um campo apagado da ES-00024 com o app pausado.
+
 ## 2026-12-09 — Claude — app dentro do Splunk (1.1.0)
 
 - **Origem:** `kiro-inicio`, commit `df4ee40`.

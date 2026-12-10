@@ -1,11 +1,21 @@
 # Preenchimento automático dos custom fields (ES 8)
 
-Copia valores dos **findings** para os **custom fields** da **investigation** no Splunk Enterprise Security 8, que não faz isso sozinho. Versão 1.1.0, em duas formas com o mesmo código:
+Copia valores dos **findings** para os **custom fields** da **investigation** no Splunk Enterprise Security 8, que não faz isso sozinho. Versão 1.1.0, em **duas opções funcionais**, com o mesmo código, para comparar na homologação e escolher qual fica:
 
-- **App do Splunk `custom_fields_autofill` (recomendado):** roda dentro do search head, a cada minuto, como o usuário de serviço dono da busca agendada. Não guarda token nem senha.
-- **Script de linha de comando `preencher_custom_fields.py`:** para rodar fora do Splunk (servidor de automação) ou para testes, com o token do usuário de serviço.
+- **Opção A, app do Splunk `custom_fields_autofill`:** roda dentro do search head, a cada minuto, como o usuário de serviço dono da busca agendada. Não guarda token nem senha.
+- **Opção B, script `preencher_custom_fields.py`:** roda fora do Splunk, num servidor de automação, com o token do mesmo usuário de serviço e o mesmo papel.
 
-**Testado no laboratório em 9/12/2026** (ES 8.8.0, Splunk 10.4.4): 20 testes unitários; papel mínimo validado capability por capability; o app preencheu os 7 campos da investigation nova ES-00024 até 36 segundos depois de ela ser criada. O app está instalado e ligado no laboratório.
+| Critério | A: app no Splunk | B: script num servidor |
+|---|---|---|
+| Onde roda | Search head do ES | Servidor de automação (Windows ou Linux) |
+| Credencial | Nenhuma guardada (sessão do dono da busca) | Token do usuário de serviço, em variável de ambiente |
+| Latência | Até ~1 min | Até o intervalo escolhido (padrão 60 s) |
+| Instalação | Pacote do Splunk; mudança no search head | Python 3.9+ e uma tarefa agendada ou serviço; nada no Splunk |
+| Operação | Log no `_internal`; liga e desliga pelo agendamento | Log em arquivo; liga e desliga pela tarefa |
+| Cluster de search heads | Roda no capitão | Independe |
+| Rede | Nada novo | HTTPS do servidor até a porta 8089, com a CA da empresa |
+
+**Testado no laboratório em 9/12/2026** (ES 8.8.0, Splunk 10.4.4): 20 testes unitários; papel mínimo validado capability por capability; **A** preencheu os 7 campos da investigation nova ES-00024 até 36 segundos depois de ela ser criada; **B**, com o token do mesmo usuário de serviço, regravou um campo apagado da ES-00024 (com o app pausado no teste). No laboratório, o app fica ligado e o script roda quando chamado (`.\live-response-lab\preencher.ps1`).
 
 A explicação técnica completa (cenários avaliados, arquitetura, permissões, riscos, testes) está no [documento técnico](../../docs/custom-fields-documento-tecnico.md).
 
@@ -19,7 +29,7 @@ A explicação técnica completa (cenários avaliados, arquitetura, permissões,
 | `mapa-exemplo.json` | Mapa `custom field → campo do finding` do laboratório; copie e ajuste |
 | `tests/test_validacao.py` | 20 testes da validação por tipo e do mapa (sem Splunk) |
 
-## App: instalar
+## Opção A: instalar o app
 
 1. `python build.py` e instale o pacote (*Apps → Manage Apps → Install app from file*). Não precisa reiniciar.
 2. Crie o usuário de serviço (no laboratório, `svc_custom_fields`) **só com o papel `custom_fields_autofill`**, com uma senha aleatória longa que ninguém guarda.
@@ -29,7 +39,7 @@ A explicação técnica completa (cenários avaliados, arquitetura, permissões,
 
 Papel `custom_fields_autofill`: `search` (só o índice `notable`), `schedule_search`, `run_sendalert`, `mc_investigation_read`, `mc_investigation_write`, `edit_notable_events` e `mc_incident_settings_read`, sem herdar outro papel.
 
-## Script: usar
+## Opção B: usar o script
 
 Variáveis de ambiente (nunca em arquivo):
 
