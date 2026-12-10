@@ -32,10 +32,11 @@ Depois, aqui: conferir o `git diff`, registrar no `HISTORICO.md`, commit e push.
 | `kit/produto/custom-fields/` | Código do app (`app/`), `build.py`, o script `preencher_custom_fields.py`, o `mapa-exemplo.json`, os testes e o README |
 | `kit/docs/custom-fields-documento-tecnico.md` | Documento técnico para os arquitetos: arquitetura, permissões, APIs, riscos, testes e implantação |
 | `kit/apresentacao/` | Slides em PDF para os arquitetos |
+| `videos/` | Vídeos de demonstração: `custom-fields-demo.mp4` (resumo em telas) e `custom-fields-uso-splunk.mp4` (uso real na tela do Splunk do laboratório) |
 | `AGENTS.md`, `CLAUDE.md` | Instruções para os agentes (Claude, Codex, Kiro) |
 | `HISTORICO.md` | Registro de cada versão do kit trazida para cá |
 
-O vídeo de demonstração fica só no `.zip` e em `C:\Users\STR\Videos\kiro-demos`, fora do Git.
+Os vídeos de demonstração estão em `videos/` e também no `.zip`.
 
 ## Requisitos
 
@@ -43,7 +44,7 @@ Splunk Enterprise com ES 8.x (testado no 8.8.0, sobre Splunk 10.4.4) e Mission C
 
 ## Fora do Git
 
-Nada de senha, token, chave ou dado corporativo, nunca, nem neste repositório privado: o app não guarda token nem senha, e o script de linha de comando lê o token de variável de ambiente. Vídeos e o `IDEIAS.md` (se existir) ficam só no PC.
+Nada de senha, token, chave ou dado corporativo, nunca, nem neste repositório privado: o app não guarda token nem senha, e o script de linha de comando lê o token de variável de ambiente. Os dois vídeos curtos de demonstração ficam em `videos/` (exceção no `.gitignore` só para essa pasta); outros vídeos e o `IDEIAS.md` (se existir) ficam só no PC.
 
 ## GitHub
 
