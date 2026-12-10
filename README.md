@@ -13,7 +13,7 @@ Este repositório guarda **o que vai para o ambiente da empresa** do preenchimen
 
 ## Como usar
 
-Para levar à empresa, use o `.zip` gerado no `kiro-inicio` (`work/kit-custom-fields-<data>.zip`, que também traz o vídeo de demonstração) ou esta pasta `kit/`. Comece por [kit/README.md](kit/README.md), que traz a ordem de leitura e o SHA-256 do script.
+Para levar à empresa, use o `.zip` gerado no `kiro-inicio` (`work/kit-custom-fields-<data>.zip`, que também traz os vídeos: o resumo e o uso real na tela do Splunk, `custom-fields-uso-splunk.mp4`, 32 s) ou esta pasta `kit/`. Comece por [kit/README.md](kit/README.md), que traz a ordem de leitura e o SHA-256 do script.
 
 Para atualizar este repositório depois de uma mudança no laboratório (na pasta do `kiro-inicio`):
 

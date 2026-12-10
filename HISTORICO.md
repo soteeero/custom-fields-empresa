@@ -2,6 +2,11 @@
 
 Uma entrada por versão do kit trazida do projeto de homologação, a mais recente no topo.
 
+## 2026-12-09 — Claude — vídeo de uso real no Splunk
+
+- **Mudou:** o `.zip` do kit traz também `custom-fields-uso-splunk.mp4` (32 s), gravado na tela do Splunk ES do laboratório. O pacote foi gerado de novo (mesmo código; muda só o hash do `.tgz`, registrado no `kit/README.md`).
+- **Testado (no laboratório):** o fluxo mostrado no vídeo rodou de verdade no laboratório em 9/12.
+
 ## 2026-12-09 — Claude — duas opções para comparar
 
 - **Origem:** `kiro-inicio`, commit `e773242`.
