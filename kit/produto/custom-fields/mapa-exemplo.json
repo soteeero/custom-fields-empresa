@@ -1,0 +1,10 @@
+{
+  "_comentario": "custom field da investigation -> campo do finding que traz o valor. Chaves com _ são ignoradas.",
+  "team": "team",
+  "ioc": "ioc",
+  "device": "device",
+  "id_alerta": "alert_id",
+  "ip_origem": "src",
+  "score": "score",
+  "bloqueio_recomendado": "bloqueio_recomendado"
+}
